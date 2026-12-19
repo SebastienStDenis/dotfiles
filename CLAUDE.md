@@ -2,12 +2,12 @@
 
 ## What this is
 
-Dotfiles for macOS and Linux, managed by a single Makefile. Each top-level directory holds one tool's config (`brew/`, `claude/`, `git/`, `iterm2/`, `opencode/`, `rcmd/`, `vscode/`, `zsh/`), plus `agents/` for the instructions shared across coding agents, and `link-*` targets symlink those files into `$HOME`. macOS gets the full setup; Linux gets git, zsh, Claude, and opencode. There is no build, lint, or test suite; verification is running the relevant make target (or `make -n <target>` to dry-run).
+Dotfiles for macOS and Linux, managed by a single Makefile. Each top-level directory holds one tool's config (`brew/`, `claude/`, `git/`, `iterm2/`, `opencode/`, `rcmd/`, `zsh/`), plus `agents/` for the instructions shared across coding agents, and `link-*` targets symlink those files into `$HOME`. macOS gets the full setup; Linux gets git, zsh, Claude, and opencode. There is no build, lint, or test suite; verification is running the relevant make target (or `make -n <target>` to dry-run).
 
 ## Commands
 
 - `make help` - list all targets with descriptions
-- `make bootstrap-mac` - full macOS setup: Homebrew, packages, git, Oh My Zsh, iTerm2, VS Code, Claude, opencode
+- `make bootstrap-mac` - full macOS setup: Homebrew, packages, git, Oh My Zsh, iTerm2, Claude, opencode
 - `make bootstrap-linux` - Linux setup: git, Oh My Zsh, and Claude
 - `make <tool>-setup` - set up one tool (e.g. `claude-setup`)
 - `make link-<tool>` - just create the symlinks for one tool
