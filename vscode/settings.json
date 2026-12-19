@@ -19,10 +19,6 @@
     "redhat.telemetry.enabled": false,
     "git.blame.editorDecoration.enabled": false,
     "git.blame.statusBarItem.enabled": true,
-    "cursor.cpp.disabledLanguages": [
-        "plaintext",
-        "scminput"
-    ],
     "gitlens.currentLine.enabled": false,
     "security.promptForLocalFileProtocolHandling": false,
     "yaml.disableSchemaDetection": [
@@ -36,5 +32,5 @@
     "claudeCode.preferredLocation": "sidebar",
     "claudeCode.enableNewConversationShortcut": true,
     "claudeCode.initialPermissionMode": "acceptEdits",
-    "cursor.cpp.enablePartialAccepts": true
+    "markdown.validate.enabled": true
 }

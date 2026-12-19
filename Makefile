@@ -1,19 +1,19 @@
 # ── Config ─────────────────────────────────────────────────────────────
-CURSOR_USER := $(HOME)/Library/Application Support/Cursor/User
+VSCODE_USER := $(HOME)/Library/Application Support/Code/User
 AGENTS_FILE := $(HOME)/.config/agents/AGENTS.md
 
 BREW   := /opt/homebrew/bin/brew
 BUNDLE := $(BREW) bundle --global
 
-# Put brew-installed tools (cursor, claude, etc.) on PATH inside a recipe.
+# Put brew-installed tools (code, claude, etc.) on PATH inside a recipe.
 # No-op when Homebrew is absent (Linux).
 SHELLENV := if [ -x "$(BREW)" ]; then eval "$$($(BREW) shellenv sh)"; fi
 
 .PHONY: help \
         bootstrap-mac bootstrap-linux dump \
         brew-init brew-setup brew-install brew-dump brew-prune \
-        git-setup omz-setup iterm2-setup touchid-setup cursor-setup cursor-dump claude-setup opencode-setup rcmd-setup \
-        link-git link-zsh link-brew link-agents link-claude link-opencode link-cursor link-rcmd
+        git-setup omz-setup iterm2-setup touchid-setup claude-setup opencode-setup rcmd-setup \
+        link-git link-zsh link-brew link-agents link-claude link-opencode link-vscode link-rcmd
 
 .DEFAULT_GOAL := help
 
@@ -64,11 +64,11 @@ help: ## Show this help
 		awk 'BEGIN{FS=":.*?## "}{printf "  %-15s %s\n", $$1, $$2}'
 
 # ── Aggregates ─────────────────────────────────────────────────────────
-bootstrap-mac: brew-setup brew-install git-setup omz-setup iterm2-setup touchid-setup cursor-setup claude-setup opencode-setup rcmd-setup ## Bootstrap the development environment on mac (backs up existing dotfiles)
+bootstrap-mac: brew-setup brew-install git-setup omz-setup iterm2-setup touchid-setup link-vscode claude-setup opencode-setup rcmd-setup ## Bootstrap the development environment on mac (backs up existing dotfiles)
 
 bootstrap-linux: git-setup omz-setup claude-setup opencode-setup ## Bootstrap git, zsh, Claude, and opencode on linux (backs up existing dotfiles)
 
-dump: brew-dump cursor-dump ## Run all dumps (brew-dump, cursor-dump)
+dump: brew-dump ## Run all dumps (brew-dump)
 
 # ── Homebrew ───────────────────────────────────────────────────────────
 brew-init: ## Install Homebrew itself
@@ -104,16 +104,6 @@ iterm2-setup: ## Configure iTerm2
 	/usr/bin/defaults write com.googlecode.iterm2 PrefsCustomFolder -string "$(CURDIR)/iterm2"
 	/usr/bin/defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
 	killall cfprefsd || true
-
-cursor-setup: link-cursor ## Link Cursor config and install extensions
-	@$(SHELLENV); \
-	while read -r ext; do \
-		[ -z "$$ext" ] && continue; \
-		cursor --install-extension "$$ext"; \
-	done < "$(CURDIR)/cursor/extensions.txt"
-
-cursor-dump: ## Overwrite Cursor extensions.txt from current environment
-	$(SHELLENV) && cursor --list-extensions > "$(CURDIR)/cursor/extensions.txt"
 
 touchid-setup: ## Enable Touch ID for sudo
 	@grep -q '^auth.*pam_tid' /etc/pam.d/sudo_local 2>/dev/null || \
@@ -160,9 +150,8 @@ link-claude: link-agents ## Link Claude CLAUDE.md, settings, scripts, hooks, age
 link-opencode: link-agents ## Link opencode.jsonc
 	@$(call backup_and_link,"$(CURDIR)/opencode/opencode.jsonc","$(HOME)/.config/opencode/opencode.jsonc")
 
-link-cursor: ## Link Cursor settings.json and keybindings.json
-	@$(call backup_and_link,"$(CURDIR)/cursor/settings.json","$(CURSOR_USER)/settings.json")
-	@$(call backup_and_link,"$(CURDIR)/cursor/keybindings.json","$(CURSOR_USER)/keybindings.json")
+link-vscode: ## Link VS Code settings.json
+	@$(call backup_and_link,"$(CURDIR)/vscode/settings.json","$(VSCODE_USER)/settings.json")
 
 link-rcmd: ## Link rcmd config.yaml
 	@$(call backup_and_link,"$(CURDIR)/rcmd/config.yaml","$(HOME)/.config/rcmd/config.yaml")
