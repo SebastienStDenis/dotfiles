@@ -1,16 +1,18 @@
 tap "supabase/tap"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3"
+# Ultralightweight JSON parser in ANSI C
+brew "cjson"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
 # Package acting as bridge between Node projects and their package managers
-brew "corepack", link: false
+brew "corepack"
 # Command-line fuzzy finder written in Go
 brew "fzf"
 # GitHub command-line tool
 brew "gh"
 # Distributed revision control system
 brew "git"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
 # Trim your git remote tracking branches that are merged or gone
 brew "git-trim"
 # Kubernetes package manager
@@ -27,8 +29,8 @@ brew "kubernetes-cli"
 brew "kustomize"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
-# AI coding agent, built for the terminal
-brew "opencode"
+# SDL2 compatibility layer that uses SDL3 behind the scenes
+brew "sdl2-compat"
 # Tail multiple Kubernetes pods & their containers
 brew "stern"
 # Define your dev environment as code. For microservice apps on Kubernetes
@@ -45,19 +47,20 @@ brew "zsh"
 brew "supabase/tap/supabase", trusted: true
 # Application uninstaller
 cask "appcleaner"
-# Desktop password and login vault
+# Open source desktop password manager with encrypted vault and autofilling
 cask "bitwarden"
 # Anthropic's official Claude AI desktop app
 cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code@latest"
-# Write, edit, and chat about your code with AI
-cask "visual-studio-code"
 # App to build and share containerised applications and microservices
 cask "docker-desktop"
+# Ubuntu Sans patched with Nerd Fonts developer icons
 cask "font-ubuntu-sans-nerd-font"
 # Web browser
 cask "google-chrome"
+# Free and open-source media player
+cask "iina"
 # Terminal emulator as alternative to Apple's Terminal app
 cask "iterm2"
 # App to write, plan, collaborate, and get organised
@@ -72,5 +75,11 @@ cask "slack"
 cask "spotify"
 # System monitor for the menu bar
 cask "stats"
+# Minimal GUI for AI code agents
+cask "t3-code"
 # Mesh VPN based on WireGuard
 cask "tailscale-app"
+# Open-source code editor
+cask "visual-studio-code"
+# Multiplayer code editor
+cask "zed"

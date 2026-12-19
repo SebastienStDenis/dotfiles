@@ -1,30 +1,49 @@
 # rcmd configuration file
 # Edit this file to customise rcmd's behaviour. Changes are picked up within a few seconds.
 # Full settings reference: run `rcmd config help`
-stages: []
-appKeyAssignments:
-  l: {app: /Applications/Claude.app, launchIfNotRunning: false, whenAlreadyFocusedAction: FollowGlobal}
-  c: {app: /Applications/Google Chrome.app, launchIfNotRunning: false, whenAlreadyFocusedAction: FollowGlobal}
-  u: {app: /Applications/Cursor.app, launchIfNotRunning: false, whenAlreadyFocusedAction: FollowGlobal}
-  a: {app: /System/Applications/Calendar.app, launchIfNotRunning: false, whenAlreadyFocusedAction: FollowGlobal}
-  m: {app: /System/Applications/Mail.app, launchIfNotRunning: true, whenAlreadyFocusedAction: FollowGlobal}
-  e: {app: /System/Applications/Messages.app, launchIfNotRunning: true, whenAlreadyFocusedAction: CycleWindows}
-windowKeyAssignments: {}
-ignoredApps: []
-appsWhereRcmdIsPaused: []
-ignoredKeys: []
-searchPins: {}
+
+# true: settings this file leaves out reset to defaults on every read
+overrideUserDefaults: true
+
 triggers:
   triggerKeys: [rcmd]
   windowTriggerKeys: [ralt]
-  assignKeyTriggerKeys: [rcmd, ralt]
-  hideOnFocusTriggerKeys: [rcmd, rshift]
+  stageTriggerKeys: []
+  secondTriggerGestures: [doubleTap]
   enableAssignHotkey: true
   enableHideOthersHotkey: false
+  assignKeyTriggerKeys: [rcmd, ralt]
+  hideOnFocusTriggerKeys: [rcmd, rshift]
   alwaysHideOthers: false
+  doubleTapGapMs: 250
+  doubleTapMaxPressMs: 250
+  doubleTapDisabled: false
+
+# trigger + key → app
+appKeyAssignments:
+  a: {app: /System/Applications/Calendar.app, launchIfNotRunning: false, whenAlreadyFocusedAction: FollowGlobal}
+  c: {app: /Applications/Google Chrome.app, launchIfNotRunning: false, whenAlreadyFocusedAction: FollowGlobal}
+  e: {app: /System/Applications/Messages.app, launchIfNotRunning: true, whenAlreadyFocusedAction: CycleWindows}
+  l: {app: /Applications/Claude.app, launchIfNotRunning: false, whenAlreadyFocusedAction: FollowGlobal}
+  m: {app: /System/Applications/Mail.app, launchIfNotRunning: true, whenAlreadyFocusedAction: FollowGlobal}
+
+# app → letter → saved window
+windowKeyAssignments: {}
+
+# what the window switcher lists first
+favorites: []
+
+favoritesPrefix: f
+
+stages: []
+
+# typed query → the app it always opens
+searchPins: {}
+
 appSwitcher:
   showAppSwitcher: true
   appSwitcherOSDDelay: 150
+  adaptiveFollowupGraceMs: 150
   appSwitcherFeatures: [runningApps, bottomActions]
   switcherScreenPlacement: {position: center, offsetX: 0, offsetY: 0}
   osdSize: {width: 600, height: 1000}
@@ -32,22 +51,21 @@ appSwitcher:
   hideOnlyFocusedAppOnMinus: false
   appSort: name
   appSortReverse: false
+
 windowSwitcher:
-  showWindowSwitcher: true
   windowSwitcherOSDDelay: 350
   windowSwitcherAppearance: comfortable
-  windowKeyMode: mixed
   osdLook:
     density: comfortable
     backgroundStyle:
-      glass: {opacity: 0e+0}
+      glass: {opacity: 0}
     accentColor: adaptive
     foregroundColor: adaptive
     keycapColor: adaptive
     keycapStyle: bordered
     searchBarStyle: glassy
-    cornerRadius: 2.2e+1
-    appIconSize: 3e+1
+    cornerRadius: 22
+    appIconSize: 30
     iconStyle: native
     fontStyle: system
     focusStyle: pill
@@ -55,29 +73,37 @@ windowSwitcher:
   windowSwitcherFeatures: [lastWindow, windows, windowActions, bottomActions]
   windowSwitcherDimFocused: false
   windowSwitcherPlacement: {mirrorAppSwitcher: false, position: center, offsetX: 0, offsetY: 0}
-  osdSize: {width: 600, height: 1000}
+  osdSize: {width: 800, height: 1000}
   actionKeys: {windowMinimizeKey: minus, windowAssignKey: equal, enableWindowMinimizeAndAssignKeys: true}
   minimizeOnlyFocusedWindowOnMinus: true
-stageSwitcher:
-  stageTriggerKeys: [capsLock]
-  actionKeys: {stageAssignKey: equal, stageCloseKey: minus, stageRepositionKey: section, stageCloseAction: close}
-  stageReopenClosedItems: true
-  stageSwitcherOSDDelay: 80
-  showStageSwitcher: true
-  stageSwitcherPlacement: {mirrorAppSwitcher: false, position: bottomRight, offsetX: 0, offsetY: 0}
+
+stageSwitcher: {actionKeys: {stageAssignKey: equal, stageCloseKey: minus, stageRepositionKey: section, stageCloseAction: close}, stageReopenClosedItems: true, showStageSwitcher: true}
+
 tabCycle:
   enableTabCycle: true
   tabCycleScope: auto
   tabCycleSearchScope: allWindows
   tabCycleInclude: [minimized, hidden]
-  tabCycleFocusOnKeyUp: true
-  hijackCommandTab: false
+  commandTabSwitcher: {left: macos, right: windows}
+  disableSystemCommandTabHotkey: false
+  commandTabPassThroughApps: [codes.rambo.VirtualBuddy, com.apple.ScreenSharing]
+  commandKeySticky: {left: false, right: false}
+  commandKeyCycleKey: {left: false, right: true}
   stickyAppSwitcher: false
-  stickyAppSwitcherScope: rcmdOnly
   windowCycleKey: grave
   enableWindowCycleKey: true
-  hijackWindowCycleHotkey: false
-spaces: {spaceMode: single, createMissingSpaces: true, osdOnActiveSpaceOnly: false, enableInstantSpaceSwitching: true}
+  windowCycleShowsTiles: true
+
+spaces:
+  spaceMode: single
+  createMissingSpaces: true
+  osdOnActiveSpaceOnly: false
+  currentSpaceShowsCycledApps: true
+  currentSpaceShowsQueryMatches: true
+  currentSpaceShowsAssignedApps: true
+  enableInstantSpaceSwitching: true
+  instantSpaceSwipe: false
+
 general:
   whenAlreadyFocusedAction: CycleWindows
   focusBehaviour: mainWindow
@@ -86,6 +112,7 @@ general:
   focusOnKeyUp: false
   activationMode: onPress
   searchMatchMode: anchored
+  osdDisplay: activeWindow
   searchOptionalPrefixes:
   - google
   - microsoft
@@ -105,6 +132,20 @@ general:
   - 8k
   - 3d
   showMenubarAppsInSearch: true
+  showLensItemsInSearch: true
+  lensRowCap: 30
+  lensFetchFavicons: true
+  enableQuickKeys: true
+  editorApp: ''
+  terminalApp: ''
   enableStickySpaceSearch: true
-  hidePerAppSettings: true
-overrideUserDefaults: true
+  enableAppSearch: true
+
+# bundle IDs rcmd never lists
+ignoredApps: []
+
+# keys rcmd never takes
+ignoredKeys: []
+
+# bundle IDs where rcmd stops intercepting keys
+appsWhereRcmdIsPaused: []
