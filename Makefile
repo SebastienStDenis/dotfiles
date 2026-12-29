@@ -11,8 +11,8 @@ SHELLENV := if [ -x "$(BREW)" ]; then eval "$$($(BREW) shellenv sh)"; fi
 .PHONY: help \
         bootstrap-mac bootstrap-linux dump \
         brew-init brew-setup brew-install brew-dump brew-prune \
-        git-setup omz-setup iterm2-setup touchid-setup claude-setup opencode-setup rcmd-setup \
-        link-git link-zsh link-brew link-agents link-claude link-opencode link-rcmd
+        git-setup omz-setup iterm2-setup touchid-setup claude-setup rcmd-setup \
+        link-git link-zsh link-brew link-agents link-claude link-rcmd
 
 .DEFAULT_GOAL := help
 
@@ -63,9 +63,9 @@ help: ## Show this help
 		awk 'BEGIN{FS=":.*?## "}{printf "  %-15s %s\n", $$1, $$2}'
 
 # ── Aggregates ─────────────────────────────────────────────────────────
-bootstrap-mac: brew-setup brew-install git-setup omz-setup iterm2-setup touchid-setup claude-setup opencode-setup ## Bootstrap the development environment on mac (backs up existing dotfiles)
+bootstrap-mac: brew-setup brew-install git-setup omz-setup iterm2-setup touchid-setup claude-setup ## Bootstrap the development environment on mac (backs up existing dotfiles)
 
-bootstrap-linux: git-setup omz-setup claude-setup opencode-setup ## Bootstrap git, zsh, Claude, and opencode on linux (backs up existing dotfiles)
+bootstrap-linux: git-setup omz-setup claude-setup ## Bootstrap git, zsh, and Claude on linux (backs up existing dotfiles)
 
 dump: brew-dump ## Run all dumps (brew-dump)
 
@@ -110,8 +110,6 @@ touchid-setup: ## Enable Touch ID for sudo
 
 rcmd-setup: link-rcmd ## Configure rcmd
 
-opencode-setup: link-opencode ## Link opencode config
-
 claude-setup: link-claude ## Link Claude config and install plugins from settings.json
 	@$(SHELLENV); \
 	$(call require,claude); \
@@ -145,9 +143,6 @@ link-claude: link-agents ## Link Claude CLAUDE.md, settings, scripts, hooks, age
 	@$(call backup_and_link,"$(CURDIR)/claude/agents","$(HOME)/.claude/agents")
 	@$(call backup_and_link,"$(CURDIR)/claude/commands","$(HOME)/.claude/commands")
 	@$(call backup_and_link,"$(CURDIR)/claude/skills","$(HOME)/.claude/skills")
-
-link-opencode: link-agents ## Link opencode.jsonc
-	@$(call backup_and_link,"$(CURDIR)/opencode/opencode.jsonc","$(HOME)/.config/opencode/opencode.jsonc")
 
 link-rcmd: ## Link rcmd config.yaml
 	@$(call backup_and_link,"$(CURDIR)/rcmd/config.yaml","$(HOME)/.config/rcmd/config.yaml")
