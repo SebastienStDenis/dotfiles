@@ -67,7 +67,6 @@ cask "iterm2"
 cask "notion"
 # Run macOS virtual machines locally and build images for use with Orka
 cask "orka-desktop"
-# App switcher driven by the Right Command key
 # Team communication and collaboration software
 cask "slack"
 # Music streaming service
