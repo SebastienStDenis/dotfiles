@@ -79,5 +79,3 @@ cask "t3-code"
 cask "tailscale-app"
 # Open-source code editor
 cask "visual-studio-code"
-# Multiplayer code editor
-cask "zed"
