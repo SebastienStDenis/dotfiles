@@ -63,7 +63,7 @@ help: ## Show this help
 		awk 'BEGIN{FS=":.*?## "}{printf "  %-15s %s\n", $$1, $$2}'
 
 # ── Aggregates ─────────────────────────────────────────────────────────
-bootstrap-mac: brew-setup brew-install git-setup omz-setup iterm2-setup touchid-setup claude-setup opencode-setup rcmd-setup ## Bootstrap the development environment on mac (backs up existing dotfiles)
+bootstrap-mac: brew-setup brew-install git-setup omz-setup iterm2-setup touchid-setup claude-setup opencode-setup ## Bootstrap the development environment on mac (backs up existing dotfiles)
 
 bootstrap-linux: git-setup omz-setup claude-setup opencode-setup ## Bootstrap git, zsh, Claude, and opencode on linux (backs up existing dotfiles)
 
